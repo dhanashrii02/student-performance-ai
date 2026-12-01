@@ -1,0 +1,156 @@
+{
+  "best_model": "Neural Network (MLP)",
+  "dataset_rows": 3500,
+  "train_rows": 2800,
+  "test_rows": 700,
+  "feature_count": 12,
+  "metrics": {
+    "name": "Neural Network (MLP)",
+    "r2": 0.9583,
+    "cv_r2": 0.9513,
+    "mae": 2.27,
+    "rmse": 2.9
+  },
+  "leaderboard": [
+    {
+      "name": "Neural Network (MLP)",
+      "r2": 0.9583,
+      "cv_r2": 0.9513,
+      "mae": 2.27,
+      "rmse": 2.9
+    },
+    {
+      "name": "Gradient Boosting",
+      "r2": 0.9512,
+      "cv_r2": 0.9468,
+      "mae": 2.49,
+      "rmse": 3.14
+    },
+    {
+      "name": "Ridge Regression",
+      "r2": 0.9119,
+      "cv_r2": 0.9045,
+      "mae": 3.14,
+      "rmse": 4.22
+    },
+    {
+      "name": "Random Forest",
+      "r2": 0.8871,
+      "cv_r2": 0.88,
+      "mae": 3.73,
+      "rmse": 4.77
+    }
+  ],
+  "residual_std": 2.9,
+  "baseline_profile": {
+    "attendance_rate": 81.7,
+    "study_hours_per_week": 13.38,
+    "previous_score": 70.7,
+    "assignment_completion": 80.69,
+    "lms_engagement_score": 72.26,
+    "sleep_hours": 7.12,
+    "class_participation": 6.3,
+    "stress_level": 5.12,
+    "extracurricular_hours": 5.57,
+    "tutoring_support": "None",
+    "study_environment": "Quiet Dedicated",
+    "learning_mode": "Mixed Schedule"
+  },
+  "baseline_score": 77.35,
+  "cohort_mean_score": 72.93,
+  "cohort_pass_rate": 94.3,
+  "feature_importances": [
+    {
+      "feature": "previous_score",
+      "label": "Prior Academic Score (%)",
+      "importance": 23.28
+    },
+    {
+      "feature": "attendance_rate",
+      "label": "Attendance Rate (%)",
+      "importance": 16.52
+    },
+    {
+      "feature": "sleep_hours",
+      "label": "Nightly Sleep (hrs)",
+      "importance": 15.63
+    },
+    {
+      "feature": "study_hours_per_week",
+      "label": "Weekly Study Hours",
+      "importance": 13.91
+    },
+    {
+      "feature": "learning_mode",
+      "label": "Study Habit Pattern",
+      "importance": 7.51
+    },
+    {
+      "feature": "study_environment",
+      "label": "Study Environment",
+      "importance": 4.97
+    },
+    {
+      "feature": "assignment_completion",
+      "label": "Assignment Completion (%)",
+      "importance": 4.5
+    },
+    {
+      "feature": "stress_level",
+      "label": "Stress Level (1-10)",
+      "importance": 4.3
+    },
+    {
+      "feature": "lms_engagement_score",
+      "label": "LMS & Quiz Engagement (%)",
+      "importance": 3.47
+    },
+    {
+      "feature": "tutoring_support",
+      "label": "Mentorship & Tutoring",
+      "importance": 3.23
+    },
+    {
+      "feature": "class_participation",
+      "label": "Class Participation (1-10)",
+      "importance": 2.44
+    },
+    {
+      "feature": "extracurricular_hours",
+      "label": "Extracurricular Load (hrs/wk)",
+      "importance": 0.25
+    }
+  ],
+  "cohort_tiers": [
+    {
+      "tier": "At Risk (<55)",
+      "count": 355
+    },
+    {
+      "tier": "Needs Attention (55-69)",
+      "count": 1053
+    },
+    {
+      "tier": "On Track (70-81)",
+      "count": 1180
+    },
+    {
+      "tier": "Thriving (82+)",
+      "count": 912
+    }
+  ],
+  "feature_labels": {
+    "attendance_rate": "Attendance Rate (%)",
+    "study_hours_per_week": "Weekly Study Hours",
+    "previous_score": "Prior Academic Score (%)",
+    "assignment_completion": "Assignment Completion (%)",
+    "lms_engagement_score": "LMS & Quiz Engagement (%)",
+    "sleep_hours": "Nightly Sleep (hrs)",
+    "class_participation": "Class Participation (1-10)",
+    "stress_level": "Stress Level (1-10)",
+    "extracurricular_hours": "Extracurricular Load (hrs/wk)",
+    "tutoring_support": "Mentorship & Tutoring",
+    "study_environment": "Study Environment",
+    "learning_mode": "Study Habit Pattern"
+  }
+}

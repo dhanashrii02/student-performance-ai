@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPulse AI — Student Performance Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <header class="mobile-topbar">
+      <button class="icon-btn" id="mobileMenuBtn" aria-label="Open navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="brand-compact">
+        <span class="brand-dot"></span>
+        <span>EduPulse AI</span>
+      </div>
+      <button class="icon-btn theme-toggle-btn" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round" />
+        </svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="white" stroke-width="2" stroke-linejoin="round" />
+              <path d="M6 11V16.5C6 18.43 8.69 20 12 20C15.31 20 18 18.43 18 16.5V11" stroke="white" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">EduPulse <span class="brand-badge">AI</span></div>
+            <div class="brand-sub">Performance Intelligence</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-tab="predictor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1 0 10 10" stroke-linecap="round" />
+            <path d="M12 12l6-6" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+          <span>AI Predictor</span>
+        </button>
+        <button class="nav-item" data-tab="simulator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" stroke-linecap="round" />
+          </svg>
+          <span>What-If Simulator</span>
+        </button>
+        <button class="nav-item" data-tab="batch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="16" y2="17" />
+          </svg>
+          <span>Batch Cohort CSV</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" stroke-linecap="round" />
+            <path d="M7 15l4-4 4 3 5-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Model Insights</span>
+        </button>
+      </nav>
+
+      <!-- Recent Predictions Mini-Feed -->
+      <div class="sidebar-history">
+        <div class="history-header">
+          <span>Recent Predictions</span>
+          <button class="text-btn" id="clearHistoryBtn" title="Clear history">Clear</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No saved predictions yet.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="engine-status" id="engineStatusPill">
+          <span class="status-pulse"></span>
+          <div class="engine-status-text">
+            <strong id="sidebarModelName">ML Engine Ready</strong>
+            <span id="sidebarModelR2">Loading metrics...</span>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle-btn" id="desktopThemeToggle" title="Toggle Light/Dark Mode">
+          <svg class="sun-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg class="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: AI PREDICTOR -->
+      <section class="tab-panel active" id="tab-predictor">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Explainable Academic Forecasting</div>
+            <h1>Student Performance Predictor</h1>
+            <p class="subtitle">
+              Evaluate academic trajectory, inspect factor-level XAI attributions, and generate personalized intervention roadmaps.
+            </p>
+          </div>
+          <div class="preset-bar">
+            <span class="preset-label">Quick Presets:</span>
+            <button class="chip-btn" data-preset="achiever">Dean's List</button>
+            <button class="chip-btn" data-preset="balanced">Balanced</button>
+            <button class="chip-btn" data-preset="crammer">Crammer</button>
+            <button class="chip-btn" data-preset="at_risk">At-Risk</button>
+          </div>
+        </div>
+
+        <div class="predictor-grid">
+          <!-- Left: Input Card -->
+          <form class="card form-card" id="predictForm">
+            <div class="card-header">
+              <h2>Student Profile & Habits</h2>
+              <span class="badge-soft">12 ML Features</span>
+            </div>
+
+            <div class="form-section">
+              <div class="field-full">
+                <label for="student_name">Student Name / ID</label>
+                <input
+                  type="text"
+                  id="student_name"
+                  name="student_name"
+                  placeholder="e.g., Aarav Sharma"
+                  value="Aarav Sharma"
+                  maxlength="80"
+                />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title">Academic Foundations</div>
+              <div class="slider-grid">
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="attendance_rate">Attendance Rate</label>
+                    <span class="val-pill" id="val-attendance_rate">88%</span>
+                  </div>
+                  <input type="range" id="attendance_rate" name="attendance_rate" min="40" max="100" step="1" value="88" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="previous_score">Prior Academic Score</label>
+                    <span class="val-pill" id="val-previous_score">76%</span>
+                  </div>
+                  <input type="range" id="previous_score" name="previous_score" min="25" max="100" step="1" value="76" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="assignment_completion">Assignment Completion</label>
+                    <span class="val-pill" id="val-assignment_completion">85%</span>
+                  </div>
+                  <input type="range" id="assignment_completion" name="assignment_completion" min="20" max="100" step="1" value="85" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="lms_engagement_score">LMS & Quiz Engagement</label>
+                    <span class="val-pill" id="val-lms_engagement_score">78%</span>
+                  </div>
+                  <input type="range" id="lms_engagement_score" name="lms_engagement_score" min="15" max="100" step="1" value="78" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title">Study Effort & Wellbeing</div>
+              <div class="slider-grid">
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="study_hours_per_week">Weekly Study Hours</label>
+                    <span class="val-pill" id="val-study_hours_per_week">15 hrs</span>
+                  </div>
+                  <input type="range" id="study_hours_per_week" name="study_hours_per_week" min="0" max="40" step="0.5" value="15" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="sleep_hours">Nightly Sleep</label>
+                    <span class="val-pill" id="val-sleep_hours">7.4 hrs</span>
+                  </div>
+                  <input type="range" id="sleep_hours" name="sleep_hours" min="4" max="10" step="0.1" value="7.4" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="class_participation">Class Participation</label>
+                    <span class="val-pill" id="val-class_participation">7 / 10</span>
+                  </div>
+                  <input type="range" id="class_participation" name="class_participation" min="1" max="10" step="1" value="7" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="stress_level">Exam Stress Level</label>
+                    <span class="val-pill" id="val-stress_level">4 / 10</span>
+                  </div>
+                  <input type="range" id="stress_level" name="stress_level" min="1" max="10" step="1" value="4" />
+                </div>
+
+                <div class="slider-field slider-span-2">
+                  <div class="slider-top">
+                    <label for="extracurricular_hours">Extracurricular Load</label>
+                    <span class="val-pill" id="val-extracurricular_hours">5 hrs/wk</span>
+                  </div>
+                  <input type="range" id="extracurricular_hours" name="extracurricular_hours" min="0" max="24" step="0.5" value="5" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title">Learning Context</div>
+              <div class="select-grid">
+                <div class="select-field">
+                  <label for="learning_mode">Study Pattern</label>
+                  <select id="learning_mode" name="learning_mode">
+                    <option value="Consistent Daily">Consistent Daily</option>
+                    <option value="Mixed Schedule">Mixed Schedule</option>
+                    <option value="Last-Minute Cramming">Last-Minute Cramming</option>
+                  </select>
+                </div>
+
+                <div class="select-field">
+                  <label for="study_environment">Environment</label>
+                  <select id="study_environment" name="study_environment">
+                    <option value="Quiet Dedicated">Quiet Dedicated</option>
+                    <option value="Moderate / Shared">Moderate / Shared</option>
+                    <option value="Noisy / Distracted">Noisy / Distracted</option>
+                  </select>
+                </div>
+
+                <div class="select-field">
+                  <label for="tutoring_support">Mentorship</label>
+                  <select id="tutoring_support" name="tutoring_support">
+                    <option value="None">None</option>
+                    <option value="Peer Group" selected>Peer Group</option>
+                    <option value="1-on-1 Mentor">1-on-1 Mentor</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="predictBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke-linejoin="round" />
+                </svg>
+                <span>Run AI Prediction</span>
+              </button>
+              <button type="button" class="btn-secondary" id="sendToSimBtn">
+                Open in Simulator
+              </button>
+            </div>
+          </form>
+
+          <!-- Right: Results Column -->
+          <div class="results-col">
+            <!-- Hero Score Card -->
+            <div class="card score-hero-card" id="scoreHeroCard">
+              <div class="score-hero-top">
+                <div>
+                  <span class="risk-pill risk-on_track" id="riskPill">On Track</span>
+                  <h2 class="result-student-title" id="resultStudentTitle">Aarav Sharma</h2>
+                  <p class="result-summary" id="resultSummary">
+                    Run prediction to inspect AI score forecast, confidence band, and personalized study roadmap.
+                  </p>
+                </div>
+                <button class="icon-btn" id="printReportBtn" title="Print / Save PDF Report">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="gauge-row">
+                <div class="gauge-wrap">
+                  <svg class="score-gauge" viewBox="0 0 160 160">
+                    <circle class="gauge-track" cx="80" cy="80" r="66" />
+                    <circle class="gauge-progress" id="gaugeCircle" cx="80" cy="80" r="66" />
+                  </svg>
+                  <div class="gauge-center">
+                    <span class="gauge-score" id="predictedScore">--</span>
+                    <span class="gauge-unit">/ 100</span>
+                  </div>
+                </div>
+
+                <div class="kpi-mini-grid">
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Predicted Grade</span>
+                    <strong class="kpi-value" id="letterGrade">--</strong>
+                    <span class="kpi-sub" id="gradeDesc">Pending</span>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Confidence Band</span>
+                    <strong class="kpi-value mono" id="confidenceBand">--</strong>
+                    <span class="kpi-sub">80% interval</span>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Pass Likelihood</span>
+                    <strong class="kpi-value mono" id="passProbability">--</strong>
+                    <span class="kpi-sub">Threshold &ge; 50%</span>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">vs. Cohort Avg</span>
+                    <strong class="kpi-value mono" id="cohortDelta">--</strong>
+                    <span class="kpi-sub" id="cohortMeanSub">Avg --</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Explainable AI Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Explainable AI (XAI) Factor Impact</h3>
+                  <p class="card-sub">Points added or subtracted relative to the cohort average student</p>
+                </div>
+                <span class="badge-soft">Local Attribution</span>
+              </div>
+              <div class="attribution-list" id="attributionList">
+                <div class="placeholder-box">Run a prediction to view factor-by-factor score drivers.</div>
+              </div>
+            </div>
+
+            <!-- Actionable AI Recommendations -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>AI Intervention & Study Roadmap</h3>
+                  <p class="card-sub">Highest-leverage habit upgrades ranked by projected score gain</p>
+                </div>
+                <span class="badge-soft badge-emerald">Counterfactual AI</span>
+              </div>
+              <div class="recommendations-list" id="recommendationsList">
+                <div class="placeholder-box">Personalized recommendations will appear here.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WHAT-IF SIMULATOR -->
+      <section class="tab-panel" id="tab-simulator">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Real-Time Counterfactual Lab</div>
+            <h1>What-If Scenario Simulator</h1>
+            <p class="subtitle">
+              Drag any habit lever below to simulate how changes in study cadence, sleep, or attendance shift the AI forecast in real time.
+            </p>
+          </div>
+          <button class="btn-secondary" id="resetSimBtn">Reset to Predictor Baseline</button>
+        </div>
+
+        <div class="sim-banner card">
+          <div class="sim-metric">
+            <span class="kpi-label">Baseline Score</span>
+            <strong class="sim-big mono" id="simBaselineScore">--</strong>
+            <span class="badge-soft" id="simBaselineGrade">Grade --</span>
+          </div>
+          <div class="sim-arrow">
+            <div class="sim-delta-pill" id="simDeltaPill">+0.0 pts</div>
+            <svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 9h30m-6-6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="sim-metric">
+            <span class="kpi-label">Simulated Score</span>
+            <strong class="sim-big sim-accent mono" id="simNewScore">--</strong>
+            <span class="badge-soft" id="simNewGrade">Grade --</span>
+          </div>
+          <div class="sim-metric">
+            <span class="kpi-label">Simulated Risk Tier</span>
+            <span class="risk-pill risk-on_track" id="simRiskPill">On Track</span>
+            <span class="kpi-sub" id="simPassProb">Pass Prob: --%</span>
+          </div>
+        </div>
+
+        <div class="card sim-controls-card">
+          <div class="sim-sliders-grid" id="simSlidersGrid">
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_attendance_rate">Attendance Rate</label>
+                <span class="val-pill" id="sim-val-attendance_rate">88%</span>
+              </div>
+              <input type="range" data-sim="attendance_rate" id="sim_attendance_rate" min="40" max="100" step="1" value="88" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_study_hours_per_week">Weekly Study Hours</label>
+                <span class="val-pill" id="sim-val-study_hours_per_week">15 hrs</span>
+              </div>
+              <input type="range" data-sim="study_hours_per_week" id="sim_study_hours_per_week" min="0" max="40" step="0.5" value="15" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_assignment_completion">Assignment Completion</label>
+                <span class="val-pill" id="sim-val-assignment_completion">85%</span>
+              </div>
+              <input type="range" data-sim="assignment_completion" id="sim_assignment_completion" min="20" max="100" step="1" value="85" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_lms_engagement_score">LMS & Quiz Engagement</label>
+                <span class="val-pill" id="sim-val-lms_engagement_score">78%</span>
+              </div>
+              <input type="range" data-sim="lms_engagement_score" id="sim_lms_engagement_score" min="15" max="100" step="1" value="78" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_sleep_hours">Nightly Sleep</label>
+                <span class="val-pill" id="sim-val-sleep_hours">7.4 hrs</span>
+              </div>
+              <input type="range" data-sim="sleep_hours" id="sim_sleep_hours" min="4" max="10" step="0.1" value="7.4" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_stress_level">Exam Stress Level</label>
+                <span class="val-pill" id="sim-val-stress_level">4 / 10</span>
+              </div>
+              <input type="range" data-sim="stress_level" id="sim_stress_level" min="1" max="10" step="1" value="4" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_class_participation">Class Participation</label>
+                <span class="val-pill" id="sim-val-class_participation">7 / 10</span>
+              </div>
+              <input type="range" data-sim="class_participation" id="sim_class_participation" min="1" max="10" step="1" value="7" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sim_extracurricular_hours">Extracurricular Load</label>
+                <span class="val-pill" id="sim-val-extracurricular_hours">5 hrs/wk</span>
+              </div>
+              <input type="range" data-sim="extracurricular_hours" id="sim_extracurricular_hours" min="0" max="24" step="0.5" value="5" />
+            </div>
+
+            <div class="select-field">
+              <label for="sim_learning_mode">Study Pattern</label>
+              <select data-sim="learning_mode" id="sim_learning_mode">
+                <option value="Consistent Daily">Consistent Daily</option>
+                <option value="Mixed Schedule">Mixed Schedule</option>
+                <option value="Last-Minute Cramming">Last-Minute Cramming</option>
+              </select>
+            </div>
+
+            <div class="select-field">
+              <label for="sim_study_environment">Environment</label>
+              <select data-sim="study_environment" id="sim_study_environment">
+                <option value="Quiet Dedicated">Quiet Dedicated</option>
+                <option value="Moderate / Shared">Moderate / Shared</option>
+                <option value="Noisy / Distracted">Noisy / Distracted</option>
+              </select>
+            </div>
+
+            <div class="select-field">
+              <label for="sim_tutoring_support">Mentorship</label>
+              <select data-sim="tutoring_support" id="sim_tutoring_support">
+                <option value="None">None</option>
+                <option value="Peer Group">Peer Group</option>
+                <option value="1-on-1 Mentor">1-on-1 Mentor</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BATCH COHORT CSV -->
+      <section class="tab-panel" id="tab-batch">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Classroom & Advisor Intelligence</div>
+            <h1>Batch Cohort Analyzer</h1>
+            <p class="subtitle">
+              Upload a CSV roster to predict scores across an entire class, flag at-risk students early, and export advisor reports.
+            </p>
+          </div>
+          <div class="batch-header-actions">
+            <a class="btn-secondary" href="/api/sample-csv" download="sample_student_cohort.csv">Download Sample CSV</a>
+            <button class="btn-primary" id="runSampleCohortBtn">Try Sample Cohort</button>
+          </div>
+        </div>
+
+        <div class="card upload-zone" id="uploadZone">
+          <input type="file" id="csvFileInput" accept=".csv" hidden />
+          <div class="upload-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <h3>Drop your student cohort CSV here</h3>
+          <p>Or click to browse. Supports columns like <code>student_name</code>, <code>attendance_rate</code>, <code>study_hours_per_week</code>, <code>previous_score</code>, etc.</p>
+          <button type="button" class="btn-secondary" id="browseCsvBtn">Select CSV File</button>
+        </div>
+
+        <div id="batchResultsContainer" class="hidden">
+          <div class="batch-kpi-grid">
+            <div class="card stat-card">
+              <span class="kpi-label">Total Students</span>
+              <strong class="stat-val mono" id="batchTotal">0</strong>
+            </div>
+            <div class="card stat-card">
+              <span class="kpi-label">Cohort Avg Score</span>
+              <strong class="stat-val mono" id="batchAvg">0.0</strong>
+            </div>
+            <div class="card stat-card">
+              <span class="kpi-label">Projected Pass Rate</span>
+              <strong class="stat-val mono" id="batchPassRate">0%</strong>
+            </div>
+            <div class="card stat-card">
+              <span class="kpi-label">Students Needing Outreach</span>
+              <strong class="stat-val mono text-rose" id="batchAtRisk">0</strong>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Cohort Prediction Roster</h3>
+                <p class="card-sub">Sorted by predicted score ascending to spotlight priority outreach</p>
+              </div>
+              <button class="btn-secondary" id="exportBatchCsvBtn">Export Results CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Attendance</th>
+                    <th>Study / Wk</th>
+                    <th>Prior Score</th>
+                    <th>Sleep</th>
+                    <th>Predicted</th>
+                    <th>Grade</th>
+                    <th>Risk Tier</th>
+                  </tr>
+                </thead>
+                <tbody id="batchTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MODEL INSIGHTS -->
+      <section class="tab-panel" id="tab-analytics">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Transparent ML Evaluation</div>
+            <h1>Model Benchmarks & Analytics</h1>
+            <p class="subtitle">
+              Real scikit-learn cross-validation metrics, global permutation feature importances, and training cohort statistics.
+            </p>
+          </div>
+        </div>
+
+        <div class="batch-kpi-grid" id="modelSummaryKpis">
+          <div class="card stat-card">
+            <span class="kpi-label">Active AI Model</span>
+            <strong class="stat-val" id="insightBestModel">--</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="kpi-label">Test R² Score</span>
+            <strong class="stat-val mono" id="insightR2">--</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="kpi-label">Mean Absolute Error</span>
+            <strong class="stat-val mono" id="insightMae">--</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="kpi-label">Training Samples</span>
+            <strong class="stat-val mono" id="insightRows">--</strong>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Model Leaderboard (Held-Out Test Set)</h3>
+                <p class="card-sub">5-fold CV R², Test R², MAE, and RMSE across 4 algorithms</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Test R²</th>
+                    <th>5-Fold CV R²</th>
+                    <th>MAE</th>
+                    <th>RMSE</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Global Permutation Feature Importance</h3>
+                <p class="card-sub">Relative predictive power of each student attribute</p>
+              </div>
+            </div>
+            <div class="importance-list" id="globalImportanceList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
