@@ -34,7 +34,17 @@ student_performance_ai/
 └── requirements.txt
 ```
 
-## Quick Start
+## One-Click Public Cloud Deployment (Free 24/7 URL)
+
+Deploy directly from GitHub so anyone worldwide can access your app:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/dhanashrii02/student-performance-ai)
+
+- **Render.com**: Click the button above (uses `render.yaml` automatically).
+- **Railway / Heroku**: Uses `Procfile` (`gunicorn app:app --bind 0.0.0.0:$PORT`).
+- **Docker / Hugging Face Spaces**: Uses the included `Dockerfile` (port `7860`).
+
+## Quick Start (Local)
 
 ```bash
 pip install -r requirements.txt

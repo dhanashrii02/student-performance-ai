@@ -107,7 +107,11 @@ class StudentPerformanceEngine:
         if not PIPELINE_PATH.exists() or not METADATA_PATH.exists():
             train_and_evaluate()
         if self._pipeline is None:
-            self._pipeline = joblib.load(PIPELINE_PATH)
+            try:
+                self._pipeline = joblib.load(PIPELINE_PATH)
+            except Exception:
+                train_and_evaluate()
+                self._pipeline = joblib.load(PIPELINE_PATH)
         if not self._metadata:
             with open(METADATA_PATH, "r", encoding="utf-8") as f:
                 self._metadata = json.load(f)
